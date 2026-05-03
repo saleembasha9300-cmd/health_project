@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Health Result</title>
+<title>Result</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
+    background: linear-gradient(135deg, #43cea2, #185a9d);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,78 +18,82 @@ body {
 
 /* Card */
 .card {
-    background: white;
+    background: #fff;
     padding: 30px;
+    width: 420px;
     border-radius: 20px;
-    width: 380px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease;
 }
 
 /* Title */
 h2 {
-    margin-bottom: 20px;
-    color: #333;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
-/* Text */
-p {
-    font-size: 16px;
-    color: #555;
+/* Info */
+.info p {
     margin: 6px 0;
+    font-size: 15px;
 }
 
-/* Highlight */
-.result {
+/* Result Box */
+.result-box {
     margin-top: 15px;
     padding: 15px;
-    border-radius: 10px;
-    background: #f5f7ff;
+    border-radius: 12px;
+    background: #f4f6fb;
 }
 
-.result h3 {
-    color: #4CAF50;
+.result-box h3 {
+    color: #2ecc71;
     margin-bottom: 10px;
 }
 
 /* Button */
-button {
-    margin-top: 20px;
-    padding: 12px 20px;
-    border: none;
+a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
     border-radius: 10px;
-    background: #667eea;
+    background: linear-gradient(135deg, #43cea2, #185a9d);
     color: white;
-    font-size: 16px;
-    cursor: pointer;
+    text-decoration: none;
 }
 
-button:hover {
-    background: #5a67d8;
+/* Animation */
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
 }
 </style>
-
 </head>
+
 <body>
 
 <div class="card">
-    <h2>🩺 Analysis Result</h2>
 
-    <p><b>Name:</b> {{name}}</p>
-    <p><b>Age:</b> {{age}}</p>
-    <p><b>Symptoms:</b> {{symptoms}}</p>
+    <h2>📊 Analysis Result</h2>
 
-    <div class="result">
-        <h3>{{disease}}</h3>
-        <p>💊 <b>Treatment:</b> {{treatment}}</p>
-        <p>🍎 <b>Food:</b> {{food}}</p>
-        <p>⚠ <b>Severity:</b> {{severity}}</p>
-        <p>👨‍⚕ <b>Doctor:</b> {{doctor}}</p>
+    <div class="info">
+        <p><b>Name:</b> {{ name }}</p>
+        <p><b>Age:</b> {{ age }}</p>
+        <p><b>Symptoms:</b> {{ symptoms | join(', ') }}</p>
     </div>
 
-    <a href="/">
-        <button>🔄 Check Again</button>
-    </a>
+    <div class="result-box">
+        <h3>{{ result.disease }}</h3>
+
+        <p><b>💊 Treatment:</b> {{ result.treatment }}</p>
+        <p><b>🍎 Food:</b> {{ result.food }}</p>
+        <p><b>⚠️ Severity:</b> {{ result.severity }}</p>
+        <p><b>👨‍⚕️ Doctor:</b> {{ result.doctor }}</p>
+    </div>
+
+    <a href="/">🔄 Check Again</a>
+
 </div>
 
 </body>

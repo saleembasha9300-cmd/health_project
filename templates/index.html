@@ -1,176 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Health Analyzer</title>
+<meta charset="UTF-8">
+<title>Health Analyzer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
 
-        .card {
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(15px);
-            padding: 25px;
-            border-radius: 20px;
-            width: 380px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            color: white;
-            animation: fadeIn 1s ease;
-        }
+/* Card */
+.card {
+    background: #fff;
+    padding: 30px;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 15px;
-        }
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
 
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 8px;
-            border: none;
-            outline: none;
-        }
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
 
-        .symptoms-box {
-            background: rgba(255,255,255,0.2);
-            padding: 10px;
-            border-radius: 10px;
-            height: 150px;
-            overflow-y: auto;
-            margin-top: 10px;
-        }
+/* Symptoms Grid */
+.symptoms {
+    margin-top: 10px;
+}
 
-        label {
-            display: block;
-            margin: 5px 0;
-            cursor: pointer;
-        }
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
 
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 15px;
-            background: #00c853;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.grid label {
+    background: #f4f6fb;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
 
-        button:hover {
-            background: #00a844;
-        }
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        .selected {
-            margin-top: 10px;
-            font-size: 14px;
-        }
+button:hover {
+    transform: scale(1.03);
+}
 
-        /* Loading Spinner */
-        .loader {
-            display: none;
-            text-align: center;
-            margin-top: 10px;
-        }
-
-        .spinner {
-            border: 4px solid rgba(255,255,255,0.3);
-            border-top: 4px solid white;
-            border-radius: 50%;
-            width: 25px;
-            height: 25px;
-            animation: spin 1s linear infinite;
-            margin: auto;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-
-        @keyframes fadeIn {
-            from {opacity:0; transform: translateY(20px);}
-            to {opacity:1; transform: translateY(0);}
-        }
-    </style>
+/* Animation */
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+</style>
 </head>
 
 <body>
 
 <div class="card">
-    <h2>🩺 Health Analyzer</h2>
+    <h2>💙 Health Analyzer</h2>
 
-    <form action="/analyze" method="POST" onsubmit="showLoader()">
+    <form action="/analyze" method="post">
 
-        <input type="text" name="name" placeholder="Enter your name" required>
-        <input type="number" name="age" placeholder="Enter your age" required>
+        <input type="text" name="name" placeholder="Enter Name" required>
+        <input type="number" name="age" placeholder="Enter Age" required>
 
-        <input type="text" id="searchBox" placeholder="🔍 Search symptoms..." onkeyup="filterSymptoms()">
+        <div class="symptoms">
+            <b>Select Symptoms:</b>
 
-        <div class="symptoms-box" id="symptomsList">
-            <label><input type="checkbox" name="symptoms" value="fever"> Fever</label>
-            <label><input type="checkbox" name="symptoms" value="cough"> Cough</label>
-            <label><input type="checkbox" name="symptoms" value="headache"> Headache</label>
-            <label><input type="checkbox" name="symptoms" value="vomiting"> Vomiting</label>
-            <label><input type="checkbox" name="symptoms" value="dizziness"> Dizziness</label>
-            <label><input type="checkbox" name="symptoms" value="sore_throat"> Sore Throat</label>
+            <div class="grid">
+                <label><input type="checkbox" name="symptoms" value="fever"> Fever</label>
+                <label><input type="checkbox" name="symptoms" value="cough"> Cough</label>
+                <label><input type="checkbox" name="symptoms" value="headache"> Headache</label>
+                <label><input type="checkbox" name="symptoms" value="fatigue"> Fatigue</label>
+                <label><input type="checkbox" name="symptoms" value="vomiting"> Vomiting</label>
+                <label><input type="checkbox" name="symptoms" value="dizziness"> Dizziness</label>
+                <label><input type="checkbox" name="symptoms" value="chest pain"> Chest Pain</label>
+                <label><input type="checkbox" name="symptoms" value="sore throat"> Sore Throat</label>
+            </div>
         </div>
-
-        <div class="selected" id="selectedText">Selected: None</div>
 
         <button type="submit">Analyze</button>
 
-        <!-- Loader -->
-        <div class="loader" id="loader">
-            <div class="spinner"></div>
-            <p>Analyzing...</p>
-        </div>
-
     </form>
 </div>
-
-<script>
-    function filterSymptoms() {
-        let input = document.getElementById("searchBox").value.toLowerCase();
-        let labels = document.querySelectorAll("#symptomsList label");
-
-        labels.forEach(label => {
-            let text = label.innerText.toLowerCase();
-            label.style.display = text.includes(input) ? "" : "none";
-        });
-    }
-
-    // Show selected symptoms
-    const checkboxes = document.querySelectorAll("input[name='symptoms']");
-    const selectedText = document.getElementById("selectedText");
-
-    checkboxes.forEach(cb => {
-        cb.addEventListener("change", () => {
-            let selected = [];
-            checkboxes.forEach(c => {
-                if (c.checked) selected.push(c.value);
-            });
-
-            selectedText.innerText = selected.length > 0
-                ? "Selected: " + selected.join(", ")
-                : "Selected: None";
-        });
-    });
-
-    // Show loading animation
-    function showLoader() {
-        document.getElementById("loader").style.display = "block";
-    }
-</script>
 
 </body>
 </html>

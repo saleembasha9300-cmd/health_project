@@ -10,41 +10,20 @@ def home():
 
 @app.route('/analyze', methods=['POST'])
 def analyze():
-    try:
-        name = request.form.get('name')
-        age = request.form.get('age')
-        symptoms = request.form.getlist('symptoms')
+    name = request.form.get('name')
+    age = request.form.get('age')
+    symptoms = request.form.getlist('symptoms')
 
-        # DEBUG (see in terminal)
-        print("Name:", name)
-        print("Age:", age)
-        print("Symptoms:", symptoms)
+    result = predict_disease(symptoms)
 
-        # Validation
-        if not name or not age:
-            return "⚠ Please enter name and age!"
-
-        if not symptoms:
-            symptoms = ["none"]
-
-        # Prediction
-        result = predict_disease(symptoms)
-
-        return render_template(
-            'result.html',
-            name=name,
-            age=age,
-            symptoms=", ".join(symptoms),
-            disease=result["disease"],
-            treatment=result["treatment"],
-            food=result["food"],
-            severity=result["severity"],
-            doctor=result["doctor"]
-        )
-
-    except Exception as e:
-        return f"❌ Error: {str(e)}"
+    return render_template(
+        'result.html',
+        name=name,
+        age=age,
+        symptoms=symptoms,
+        result=result
+    )
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     app.run(debug=True)
