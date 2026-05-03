@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health Result</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Title */
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Text */
+p {
+    font-size: 16px;
+    color: #555;
+    margin: 6px 0;
+}
+
+/* Highlight */
+.result {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f5f7ff;
+}
+
+.result h3 {
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #667eea;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>🩺 Analysis Result</h2>
+
+    <p><b>Name:</b> {{name}}</p>
+    <p><b>Age:</b> {{age}}</p>
+    <p><b>Symptoms:</b> {{symptoms}}</p>
+
+    <div class="result">
+        <h3>{{disease}}</h3>
+        <p>💊 <b>Treatment:</b> {{treatment}}</p>
+        <p>🍎 <b>Food:</b> {{food}}</p>
+        <p>⚠ <b>Severity:</b> {{severity}}</p>
+        <p>👨‍⚕ <b>Doctor:</b> {{doctor}}</p>
+    </div>
+
+    <a href="/">
+        <button>🔄 Check Again</button>
+    </a>
+</div>
+
+</body>
+</html>

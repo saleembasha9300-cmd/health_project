@@ -1,0 +1,22 @@
+
+----- Patient Record -----
+
+----- Patient Record -----
+Patient ID: PID20260501185430
+Name: shannu
+Age: 45
+BMI: 17.3
+Symptoms: fever,motion
+Disease: Cold / Flu
+Severity: Low
+
+----- Patient Record -----
+Patient ID: PID20260501190321
+Name: shannu
+Age: 45
+BMI: 20.76
+Symptoms: cold,fever
+Disease: Cold / Flu
+Severity: Medium
+PID20260502134420, shannu, 56, ['fever', 'cold'], Cold / Flu
+PID20260502135126, shannu, 45, ['fever', 'cold'], Cold / Flu

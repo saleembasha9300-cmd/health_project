@@ -1,0 +1,7 @@
+fever,cold,cough,headache,nausea,body_pain,chest_pain,breathlessness,disease
+1,1,1,0,0,0,0,0,Flu
+0,0,0,1,1,0,0,0,Migraine
+0,0,0,0,0,0,1,1,Heart Issue
+1,0,0,0,0,1,0,0,Viral Fever
+1,1,0,1,0,1,0,0,Flu
+0,0,1,0,0,0,0,0,Cold
